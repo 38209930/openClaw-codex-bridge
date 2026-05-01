@@ -1,0 +1,42 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.token
+*token*
+*secret*
+*.pem
+*.key
+
+# Local OpenClaw/Codex bridge state
+.openclaw/
+.codex/
+state/
+logs/
+*.log
+*.jsonl
+
+# Node / Python
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Build and temporary files
+dist/
+build/
+target/
+.cache/
+tmp/
+temp/
+*.tmp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

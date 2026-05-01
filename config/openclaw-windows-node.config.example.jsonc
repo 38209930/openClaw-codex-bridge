@@ -1,0 +1,47 @@
+{
+  // Example shape for an openClaw-codex-bridge Windows node.
+  // Adjust names/paths to the current OpenClaw config schema before use.
+  "node": {
+    "name": "windows-openclaw",
+    "workspace": "~/openclaw-workspace",
+    "requireApproval": true
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botTokenEnv": "TELEGRAM_BOT_TOKEN",
+      "allowedUsersEnv": "TELEGRAM_ALLOWED_USERS",
+      "homeChannelEnv": "TELEGRAM_HOME_CHANNEL",
+      "requireMention": true
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "~/openclaw-workspace/projects/current",
+      "agentRuntime": {
+        "id": "pi",
+        "fallback": "none"
+      }
+    }
+  },
+  "commands": {
+    "status": "python3 /path/to/scripts/openclaw_ops.py status",
+    "run": "python3 /path/to/scripts/openclaw_ops.py run {{args}}",
+    "review": "python3 /path/to/scripts/openclaw_ops.py review",
+    "diff": "python3 /path/to/scripts/openclaw_ops.py diff",
+    "test": "python3 /path/to/scripts/openclaw_ops.py test {{args}}",
+    "reject": "python3 /path/to/scripts/openclaw_ops.py reject {{args}}",
+    "revise": "python3 /path/to/scripts/openclaw_ops.py revise {{args}}"
+  },
+  "security": {
+    "disableArbitraryShell": true,
+    "approvalTimeoutSeconds": 1800,
+    "forbiddenCommands": [
+      "rm -rf",
+      "git reset --hard",
+      "git push --force",
+      "database migration",
+      "deploy"
+    ]
+  }
+}
